@@ -7,10 +7,8 @@
  *     ListNode(int val) { this.val = val; }
  *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
  * }
- */
-class Solution {
-    public int getDecimalValue(ListNode head) {
-       
+
+   
        //1st approach O(2n)
 
        int length=0;
@@ -37,5 +35,20 @@ class Solution {
 
 
        return ans;
+
+ */
+class Solution {
+    public int getDecimalValue(ListNode head) {
+     
+     ListNode crr=head;
+     int ans=0;
+
+     while(crr!=null){
+        ans=ans*2+crr.val;
+        crr=crr.next;
+     }
+
+     return ans;
+     
     }
 }
