@@ -21,7 +21,7 @@ class Solution {
         crr=crr.next;
        }
 
-       System.out.println("Length: "+length);
+       //System.out.println("Length: "+length);
 
        int p=length-1;
        crr=head;
