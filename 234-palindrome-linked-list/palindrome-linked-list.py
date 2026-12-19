@@ -7,8 +7,7 @@ class Solution:
     def isPalindrome(self, head: Optional[ListNode]) -> bool:
 
         s=""
-        crr=head
-        while crr:
-            s=s+str(crr.val)
-            crr=crr.next
+        while head:
+            s=s+str(head.val)
+            head=head.next
         return s==s[::-1]
