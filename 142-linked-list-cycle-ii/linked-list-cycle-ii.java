@@ -11,7 +11,35 @@
  */
 public class Solution {
     public ListNode detectCycle(ListNode head) {
-            HashSet<ListNode> seen=new HashSet<>();
+            
+            ListNode slow=head,fast=head;
+
+            while(fast!=null && fast.next!=null){
+                slow=slow.next;
+                fast=fast.next.next;
+
+                if(slow==fast){ //cycle detection point
+
+                    slow=head;
+                    while(slow!=fast){
+                        slow=slow.next;
+                        fast=fast.next;
+                    }
+                    return slow; //fast
+
+                }
+
+            }
+
+            return null;
+
+
+    }
+}
+
+/*
+
+HashSet<ListNode> seen=new HashSet<>();
 
         ListNode crr=head;
 
@@ -25,5 +53,4 @@ public class Solution {
 
         //crr is null we dont have a cycle
         return null;
-    }
-}
+*/
