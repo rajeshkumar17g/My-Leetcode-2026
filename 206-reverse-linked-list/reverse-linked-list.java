@@ -1,30 +1,17 @@
-/**
- * Definition for singly-linked list.
- * public class ListNode {
- *     int val;
- *     ListNode next;
- *     ListNode() {}
- *     ListNode(int val) { this.val = val; }
- *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
- * }
- */
 class Solution {
     public ListNode reverseList(ListNode head) {
+
         
-    ListNode crr=head,after,rev_head=null;
+        ListNode crr=head,after=null,rev_head=null;
 
-    while(crr!=null){
-        after=crr.next;
-        crr.next=rev_head;
-        rev_head=crr;
-        crr=after;
-    }
+        while(crr!=null){
+            after=crr.next;
+            crr.next=rev_head;
+            rev_head=crr;
+            crr=after;
+        }
 
-    return rev_head;
-
-
-
-
+        return rev_head;
 
     }
 }
