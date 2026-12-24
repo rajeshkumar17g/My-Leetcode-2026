@@ -1,1 +1,1 @@
-<h2>merge-two-sorted-lists Notes</h2><hr>[ Time taken: 44m 35s ]
+<h2>merge-two-sorted-lists Notes</h2><hr>[ Countdown 4m, actual time taken: 23m 30s ]
