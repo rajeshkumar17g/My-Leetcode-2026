@@ -9,16 +9,17 @@
  * }
  */
 class Solution {
-    public ListNode removeElements(ListNode head, int val) {
-        if(head==null){
-            return head;
-        }
-        while(head!=null && head.val==val){
+    public ListNode removeElements(ListNode head, int num) {
+        
+        
+
+        while(head!=null && head.val==num){
             head=head.next;
         }
-        ListNode crr=head,prev=null;
+        
+        ListNode prev=null, crr=head;
         while(crr!=null){
-            if(crr.val==val){
+            if(crr.val==num){
                 prev.next=crr.next;
                 crr=crr.next;
             }
@@ -27,11 +28,6 @@ class Solution {
                 crr=crr.next;
             }
         }
-        if(prev==null){
-            return head;
-        }
-        prev.next=null;
-
         return head;
     }
 }
