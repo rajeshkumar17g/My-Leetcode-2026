@@ -8,10 +8,7 @@
  *         next = null;
  *     }
  * }
- */
-public class Solution {
-    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
-        
+         
         HashSet<ListNode> seen=new HashSet<>();
         ListNode crr1=headA,crr2=headB;
 
@@ -41,6 +38,72 @@ public class Solution {
             crr=crr.next;
         }
         return null;
+ */
+
+
+
+
+public class Solution {
+    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+
+        ListNode crr1=headA,crr2=headB,fast,slow;
+
+        while(crr1!=null && crr2!=null){
+            if(crr1==crr2){
+                return crr1;
+            }
+            crr1=crr1.next;
+            crr2=crr2.next;
+        }
+        
+        if(crr1!=null){
+            fast=headA;
+            slow=headB;
+        }
+        else{
+            fast=headB;
+            slow=headA;
+        }
+
+        ListNode crr=(crr1!=null)?crr1:crr2;
+    
+        int count=0;
+        while(crr!=null){
+            count++;
+            crr=crr.next;
+        }
+
+        while(count!=0){
+            fast=fast.next;
+            count--;
+        }
+
+        while(fast!=null && slow!=null){
+            if(fast==slow){
+                return fast;
+            }
+            fast=fast.next;
+            slow=slow.next;
+        }
+
+        return null;
+
+
+
+
+
 
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
